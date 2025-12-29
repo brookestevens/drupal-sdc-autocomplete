@@ -1,0 +1,97 @@
+{
+  "name": "drupal-sdc-autocomplete",
+  "displayName": "Drupal SDC Autocomplete",
+  "description": "Intelligent autocomplete for SDCs in Drupal projects",
+  "version": "0.1.0",
+  "publisher": "Brooke Stevens",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brookestevens"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "drupal",
+    "twig",
+    "sdc",
+    "autocomplete",
+    "template",
+    "intellisense"
+  ],
+  "activationEvents": [
+    "onLanguage:twig",
+    "workspaceContains:**/*.component.yml"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "twig",
+        "extensions": [
+          ".twig",
+          ".html.twig"
+        ],
+        "aliases": [
+          "Twig",
+          "twig"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "drupalTwig.scanSdcComponents",
+        "title": "Drupal Twig: Scan SDC Components"
+      },
+      {
+        "command": "drupalTwig.reloadCompletions",
+        "title": "Drupal Twig: Reload Completions"
+      }
+    ],
+    "configuration": {
+      "title": "Drupal Single Directory Components",
+      "properties": {
+        "drupalSdc.sdcDirectories": {
+          "type": "array",
+          "default": [
+            "components"
+          ],
+          "description": "Directories to scan for component.yml files (relative to workspace root)"
+        },
+        "drupalSdc.sdcScanOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan for SDC components on startup"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "check-types": "tsc --noEmit",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "vsce": "vsce",
+    "package": "npm run check-types && node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.2",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  }
+}
